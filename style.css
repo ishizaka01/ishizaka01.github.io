@@ -1,0 +1,37 @@
+:root { --coral: #ff5d56; --preto: #000; --cinza: #141414; --texto: #e8e8e8; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--preto); color: var(--texto); font: 1.05rem/1.7 'Segoe UI', system-ui, sans-serif; }
+a { color: inherit; }
+a:hover, .logo span, h2 { color: var(--coral); }
+header, section, footer { padding-inline: max(24px, calc((100% - 1100px) / 2)); }
+header { position: sticky; top: 0; z-index: 2; background: var(--preto); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-block: 16px; }
+.logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 28px; }
+nav a { text-decoration: none; }
+.menu { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
+section { padding-block: 72px; scroll-margin-top: 50px; }
+section:nth-child(even) { background: var(--cinza); }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.2; margin-block: 8px 16px; min-height: 2.4em; }
+h2 { font-size: 2rem; margin-bottom: 24px; }
+p { max-width: 65ch; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.hero img { width: 100%; max-height: 560px; object-fit: contain; mask-image: linear-gradient(#000 70%, transparent); }
+.botao { display: inline-block; margin-top: 28px; padding: 12px 32px; border: 2px solid var(--coral); border-radius: 6px; text-decoration: none; }
+.botao:hover { background: var(--coral); color: var(--preto); }
+.digitando::after { content: '|'; color: var(--coral); animation: pisca .8s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+.dados { list-style: none; margin-top: 24px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+article { background: #222; border-radius: 8px; border-top: 3px solid var(--coral); padding: 24px; transition: transform .3s; }
+article:hover { transform: translateY(-6px); }
+footer { padding-block: 24px; text-align: center; }
+@media (max-width: 800px) {
+  .menu { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; gap: 12px; padding-top: 12px; }
+  nav.ativado { display: flex; }
+  .hero { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+.hero img { height: auto; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
